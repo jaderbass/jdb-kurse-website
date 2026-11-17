@@ -21,30 +21,65 @@ function getMainNavItems()
     );
 }
 
-function getCourseFiles($courseName)
+/**
+ * Liest die Kursdateien aus dem Downloadverzeichnis ein.
+ *
+ * Eine optionale Dateiendung filtert die Ausgabe (z. B. "zip").
+ * Verzeichnisse werden nicht als Downloads aufgenommen.
+ *
+ * @param string $courseName Kurzbezeichnung des Kurses, z. B. "html".
+ * @param string|null $extension Optionaler Dateityp ohne Punkt.
+ * @return array<string, list<array{file:string,fileSize:string,changeTime:string}>>|false
+ */
+function getCourseFiles(string $courseName, ?string $extension = null): array|false
 {
     $currentPath = "downloads/$courseName";
-    if (!is_dir($currentPath)) return false;
-    $fileArray = array($currentPath => NULL);
-    foreach (scandir($currentPath) as $file) {
-        if ($file === '..' || $file === '.') continue;
-        $fileSize = filesize("$currentPath/$file");
-        if ($fileSize >= 1000000000) {
-            $fileSize = number_format((filesize("$currentPath/$file") / 1024 / 1024 / 1024), 2, ',', '.') . ' GiB';
-        } elseif ($fileSize >= 1000000) {
-            $fileSize = number_format((filesize("$currentPath/$file") / 1024 / 1024), 2, ',', '.') . ' MiB';
-        } elseif ($fileSize >= 1000) {
-            $fileSize = number_format((filesize("$currentPath/$file") / 1024), 2, ',', '.') . ' KiB';
-        } else {
-            $fileSize = number_format((filesize("$currentPath/$file")), 2, ',', '.') . ' B';
+
+    if (!is_dir($currentPath)) {
+        return false;
+    }
+
+    $files = scandir($currentPath);
+    if ($files === false) {
+        return false;
+    }
+
+    $fileArray = [$currentPath => []];
+    foreach ($files as $file) {
+        $fullPath = "$currentPath/$file";
+
+        if ($file === '.' || $file === '..' || !is_file($fullPath)) {
+            continue;
         }
-        $fileArray[$currentPath][] = array(
+
+        if ($extension !== null && strcasecmp(pathinfo($file, PATHINFO_EXTENSION), $extension) !== 0) {
+            continue;
+        }
+
+        $bytes = filesize($fullPath);
+        $modified = filemtime($fullPath);
+        if ($bytes === false || $modified === false) {
+            continue;
+        }
+
+        if ($bytes >= 1000000000) {
+            $fileSize = number_format($bytes / 1024 / 1024 / 1024, 2, ',', '.') . ' GiB';
+        } elseif ($bytes >= 1000000) {
+            $fileSize = number_format($bytes / 1024 / 1024, 2, ',', '.') . ' MiB';
+        } elseif ($bytes >= 1000) {
+            $fileSize = number_format($bytes / 1024, 2, ',', '.') . ' KiB';
+        } else {
+            $fileSize = number_format($bytes, 2, ',', '.') . ' B';
+        }
+
+        $fileArray[$currentPath][] = [
             'file' => $file,
             'fileSize' => $fileSize,
-            'changeTime' => date('d.m.Y H:i:s', filemtime("$currentPath/$file"))
-        );
+            'changeTime' => date('d.m.Y H:i:s', $modified)
+        ];
     }
-    return $fileArray;
+
+    return $fileArray[$currentPath] !== [] ? $fileArray : false;
 }
 
 function loadSnippetsFile($file)

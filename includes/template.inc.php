@@ -65,7 +65,24 @@ $webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver 
             <p>Bei Nutzung der <strong>PHPMailer</strong> Erweiterung die Anweisungen unter <a href="https://github.com/PHPMailer/PHPMailer" target="_blank">https://github.com/PHPMailer/PHPMailer</a> lesen (runterscrollen zur README)!</p>
           <?php endif; ?>
         <?php elseif (isset($courseFiles) && is_string($courseFiles)): ?>
-          <p><?= $courseFiles ?></p>
+          <div><?= $courseFiles ?></div>
+
+          <?php if (!empty($mediaFiles) && is_array($mediaFiles)): ?>
+            <h3>Zusätzliche Mediendateien</h3>
+            <p>Die Mediendateien werden separat bereitgestellt und sind nicht in den GitHub-Repositories enthalten.</p>
+            <ul>
+              <?php foreach ($mediaFiles as $coursePath => $materialInfos): ?>
+                <?php foreach ($materialInfos as $materialInfo): ?>
+                  <li>
+                    <a href="<?= htmlspecialchars($coursePath . '/' . rawurlencode($materialInfo['file']), ENT_QUOTES, 'UTF-8') ?>" download>
+                      <?= htmlspecialchars($materialInfo['file'], ENT_QUOTES, 'UTF-8') ?>
+                    </a>
+                    <small>(<?= htmlspecialchars($materialInfo['fileSize'], ENT_QUOTES, 'UTF-8') ?> / <?= htmlspecialchars($materialInfo['changeTime'], ENT_QUOTES, 'UTF-8') ?>)</small>
+                  </li>
+                <?php endforeach; ?>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
         <?php else : ?>
           <p>Für diesen Kurs werden momentan keine zusätzlichen Kursdateien benötigt.</p>
         <?php endif; ?>

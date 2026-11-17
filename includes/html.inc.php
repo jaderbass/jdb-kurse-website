@@ -50,14 +50,15 @@ $includedExtensions = array(
 $snippets = array(
   'HTML / CSS' => 'jdb-html.code-snippets'
 );
-// $courseFiles = getCourseFiles($filePrefix);
+// Medien-ZIP-Dateien im Kursverzeichnis automatisch auflisten.
+$mediaFiles = getCourseFiles($filePrefix, 'zip');
 $courseFiles = '<p>Das Kursmaterial bitte von Github herunterladen (grüner Button <kbd class="text-bg-success">&lt;&gt; Code</kbd> <code>&minus;&gt; Download ZIP</code>)!</p>
   <ol class="mb-5">
-    <li>HTML <a href="https://github.com/jaderbass/typescript-course-2027.git" target="_blank">https://github.com/jaderbass/course-html-template.git</a></li>
-    <li>Flexbox <a href="https://github.com/jaderbass/typescript-course-2027.git" target="_blank">https://github.com/jaderbass/course-flexbox-template.git</a></li>
-    <li>Grid <a href="https://github.com/jaderbass/typescript-course-2027.git" target="_blank">https://github.com/jaderbass/course-grid-template.git</a></li>
-    <li>Sass <a href="https://github.com/jaderbass/typescript-course-2027.git" target="_blank">https://github.com/jaderbass/course-sass-template.git</a></li>
-    <li>Bootstrap <a href="https://github.com/jaderbass/typescript-course-2027.git" target="_blank">https://github.com/jaderbass/course-bootstrap-template.git</a></li>
+    <li>HTML <a href="https://github.com/jaderbass/course-html-template.git" target="_blank">https://github.com/jaderbass/course-html-template.git</a></li>
+    <li>Flexbox <a href="https://github.com/jaderbass/course-flexbox-template.git" target="_blank">https://github.com/jaderbass/course-flexbox-template.git</a></li>
+    <li>Grid <a href="https://github.com/jaderbass/course-grid-template.git" target="_blank">https://github.com/jaderbass/course-grid-template.git</a></li>
+    <li>Sass <a href="https://github.com/jaderbass/course-sass-template.git" target="_blank">https://github.com/jaderbass/course-sass-template.git</a></li>
+    <li>Bootstrap <a href="https://github.com/jaderbass/course-bootstrap-template.git" target="_blank">https://github.com/jaderbass/course-bootstrap-template.git</a></li>
   </ol>';
 
 include_once 'template.inc.php';
