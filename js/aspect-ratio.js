@@ -42,7 +42,7 @@ function initAspectRatioCalculator() {
   const ratioWidth = document.getElementById('arRatioWidth');
   const ratioHeight = document.getElementById('arRatioHeight');
 
-  const swap = document.getElementById('arSwap');
+  const orientations = document.querySelectorAll('#arOrientation button');
   const calculate = document.getElementById('arCalculate');
   const reset = document.getElementById('arReset');
   const presets = document.querySelectorAll('#arPresets button');
@@ -66,12 +66,34 @@ function initAspectRatioCalculator() {
   // Zuletzt manuell geänderte Dimension.
   let lastDimension = 'width';
 
+  function getOrientationDimensions() {
+    if (isPositiveNumber(ratioWidth.value) && isPositiveNumber(ratioHeight.value)) {
+      return [Number(ratioWidth.value), Number(ratioHeight.value)];
+    }
+
+    return [Number(width.value), Number(height.value)];
+  }
+
+  function updateOrientation() {
+    const [w, h] = getOrientationDimensions();
+
+    orientations.forEach((button) => {
+      const active = isPositiveNumber(w) && isPositiveNumber(h) &&
+        (button.dataset.orientation === 'portrait' ? h > w : w > h);
+
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   /**
    * Berechnet die jeweils andere Abmessung.
    *
    * @returns {void}
    */
   function calculateDimension() {
+    updateOrientation();
+
     if (
       !isPositiveNumber(ratioWidth.value) ||
       !isPositiveNumber(ratioHeight.value)
@@ -164,19 +186,17 @@ function initAspectRatioCalculator() {
   });
 
   // Seitenverhältnis umkehren.
-  swap.addEventListener('click', () => {
-    if (
-      !isPositiveNumber(ratioWidth.value) ||
-      !isPositiveNumber(ratioHeight.value)
-    ) {
-      return;
-    }
+  orientations.forEach((button) => {
+    button.addEventListener('click', () => {
+      const [w, h] = getOrientationDimensions();
+      if (!isPositiveNumber(w) || !isPositiveNumber(h) || w === h) return;
 
-    const rw = ratioWidth.value;
-    const rh = ratioHeight.value;
+      const portrait = button.dataset.orientation === 'portrait';
+      if (portrait === (h > w)) return;
 
-    selectPreset();
-    setRatio(rh, rw);
+      selectPreset();
+      setRatio(h, w);
+    });
   });
 
   // Verhältnis aus vorhandener Breite und Höhe bestimmen.
@@ -212,6 +232,7 @@ function initAspectRatioCalculator() {
       ratioHeight.value = match[1];
 
       selectPreset(`${match[0]}:${match[1]}`);
+      updateOrientation();
       return;
     }
 
@@ -220,6 +241,7 @@ function initAspectRatioCalculator() {
     ratioHeight.value = 1;
 
     selectPreset();
+    updateOrientation();
   });
 
   // Alle Werte zurücksetzen.
@@ -229,10 +251,13 @@ function initAspectRatioCalculator() {
     ratioWidth.value = '';
     ratioHeight.value = '';
     selectPreset();
+    updateOrientation();
 
     lastDimension = 'width';
     width.focus();
   });
+
+  updateOrientation();
 }
 
 /**
