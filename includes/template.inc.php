@@ -11,7 +11,7 @@ foreach ($snippets as $snName => $snFile) {
     $snNameOutput .= ' bzw. ';
   }
 }
-$webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver arbeiten zu können XAMPP benutzt. Ein Packet, welches einen komplett aufgesetzten Apache-Webserver mit PHP- und MariaDB-Unterstützung etc. beinhaltet. Leider ist es momentan so, dass die letzte PHP-Version, welche XAMPP unterstützt, nicht mehr aktiv supportet wird.</p><p>Aus diesem Grund nutze ich jetzt <a href="https://laragon.org/" target="_blank">Laragon</a>. Dieses Paket beinhaltet ebenfalls alle wichtigen Tools (u.a. PHP und einen MariaDB-Server) um lokal einen funktionierenden Webserver (Apache) für die Arbeit als Webentwickler durchführen zu können. Das Paket kann unter <a href="https://laragon.org/download/" target="_blank">https://laragon.org/download/</a> heruntergeladen und installiert werden.</p>';
+$webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver arbeiten zu können XAMPP benutzt. Ein Paket, welches einen komplett aufgesetzten Apache-Webserver mit PHP- und MariaDB-Unterstützung etc. beinhaltet. Leider ist es momentan so, dass die letzte PHP-Version, welche XAMPP unterstützt, nicht mehr aktiv supportet wird.</p><p>Aus diesem Grund nutze ich jetzt <a href="https://laragon.org/" target="_blank">Laragon</a>. Dieses Paket beinhaltet ebenfalls alle wichtigen Tools (u.a. PHP und einen MariaDB-Server) um lokal einen funktionierenden Webserver (Apache) für die Arbeit als Webentwickler durchführen zu können. Das Paket kann unter <a href="https://laragon.org/download/" target="_blank">https://laragon.org/download/</a> heruntergeladen und installiert werden.</p>';
 
 
 ?>
@@ -169,14 +169,14 @@ $webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver 
               
             <div class="row justify-content-center">
               <div class="col-md-6">
-                Wenn Du <b>Laragon</b> mit der Standard-Installation nutzt, nimmst Du folgenden Eintrag:
+                Wenn Du <strong>Laragon</strong> mit der Standard-Installation nutzt, nimmst Du folgenden Eintrag:
                 <?php
                 $htmlOutput = printCopyToClipboardButton('"php.validate.executablePath": "c:/laragon/bin/php.exe"', 'laragon', 'json');
                 echo $htmlOutput;
                 ?>
               </div>
               <div class="col-md-6">
-                Solltest Du noch <b>XAMPP</b> mit der Standard-Installation nutzen, sieht der komplette Eintrag folgendermaßen aus:
+                Solltest Du noch <strong>XAMPP</strong> mit der Standard-Installation nutzen, sieht der komplette Eintrag folgendermaßen aus:
                 <?php
                 $htmlOutput = printCopyToClipboardButton('"php.validate.executablePath": "c:/xampp/php/php.exe"', 'php', 'json');
                 echo $htmlOutput;

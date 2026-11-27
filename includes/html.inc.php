@@ -52,7 +52,7 @@ $snippets = array(
 );
 // Medien-ZIP-Dateien im Kursverzeichnis automatisch auflisten.
 $mediaFiles = getCourseFiles($filePrefix, 'zip');
-$courseFiles = '<p>Das Kursmaterial bitte von Github herunterladen (grüner Button <kbd class="text-bg-success">&lt;&gt; Code</kbd> <code>&minus;&gt; Download ZIP</code>)!</p>
+$courseFiles = '<p>Das Kursmaterial bitte von GitHub herunterladen (grüner Button <kbd class="text-bg-success">&lt;&gt; Code</kbd> <code>&minus;&gt; Download ZIP</code>)!</p>
   <ol class="mb-5">
     <li>HTML <a href="https://github.com/jaderbass/course-html-template.git" target="_blank">https://github.com/jaderbass/course-html-template.git</a></li>
     <li>Flexbox <a href="https://github.com/jaderbass/course-flexbox-template.git" target="_blank">https://github.com/jaderbass/course-flexbox-template.git</a></li>
