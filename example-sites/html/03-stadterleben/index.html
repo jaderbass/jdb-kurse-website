@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StadtErleben – Anmeldung (Übung)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>StadtErleben</h1>
+    <p class="intro">Anmeldung zu unseren Angeboten. Bitte alles ausfüllen, sonst geht es nicht!</p>
+    <!-- ABSICHTLICH FEHLERHAFT: HTML und Gestaltung gehören zur Aufgabe. -->
+    <form action="#" method="get" onsubmit="return false">
+      <div class="grid">
+        <input name="first" placeholder="Name">
+        <input name="last" placeholder="Noch ein Name">
+        <input name="mail" placeholder="E-Mail">
+        <input name="phone" placeholder="Telefonnummer">
+      </div>
+      <p>Was willst du?</p>
+      <div class="choices">
+        <label><input type="radio" name="event" value="workshop"> Workshop</label>
+        <label><input type="radio" name="event" value="tour"> Tour</label>
+      </div>
+      <p>Termin:</p>
+      <input name="date" placeholder="TT/MM/JJJJ">
+      <div class="consent"><input type="checkbox" name="agree"> Ich akzeptiere alles.</div>
+      <button type="submit">OK</button>
+      <button type="reset">Weg</button>
+    </form>
+    <p class="small">Demo ohne echte Anmeldung. Bitte keine persönlichen Daten eintragen.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* Absichtlich verbesserungsbedürftiger Ausgangszustand für Aufgabe 04/05 */
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px Arial, sans-serif; background: #d3eaf4; color: #a4afba; }
+.page { width: 780px; margin: 52px auto; padding: 18px; background: #f7fafc; border: 1px solid #dbe3e8; }
+h1 { color: #b8c8d9; font-size: 22px; margin: 0 0 6px; }
+.intro { max-width: 680px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+input:not([type="radio"]):not([type="checkbox"]) { width: 100%; padding: 5px; border: 1px solid #cbd8e1; border-radius: 0; background: white; }
+.choices { display: flex; gap: 6px; align-items: center; }
+.choices label { margin-right: 4px; }
+.consent { margin-top: 9px; }
+button { font-size: 11px; border: 0; padding: 5px 9px; background: #b0d2e9; color: #f6f9fa; cursor: pointer; }
+a:focus, input:focus, button:focus { outline: none; }
+.small { font-size: 10px; color: #b8c8d9; }

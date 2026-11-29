@@ -1,0 +1,54 @@
+/* ABSICHTLICH problematische Usability – nicht als Best Practice übernehmen. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #565b69; background: #f7f7f8; }
+.top { background:#254a6e; color:white; }
+.head-row { max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:12px 20px; }
+.brand { margin:0; font-size:26px; font-weight:800; }
+.head-row small { color:#c8d4ea; }
+nav { background: #3c6081; display:flex; justify-content:center; gap:4px; }
+nav a { color:#d3d8de; padding:10px 12px; text-decoration:none; text-transform:uppercase; font-size:11px; }
+nav a:hover { background: #254a6e; }
+.hero { background:linear-gradient(120deg,#c8e7ed,#dce1d8); padding:35px 24px; text-align:center; }
+.hero h1 { font-size:43px; color:#bad2cf; margin:10px 0; }
+.hero p { color:#88a9a1; }
+.eyebrow { letter-spacing:3px; text-transform:uppercase; font-size:12px; }
+.hero-link { display:inline-block; background:#bed8d4; color:#b5cdcb; padding:9px 11px; font-size:12px; text-decoration:none; }
+.layout { max-width:1200px; padding:24px 16px; margin:auto; display:grid; grid-template-columns:250px 1fr; gap:18px; align-items:start; }
+.filters { border:1px solid #ddd; background:#fff; padding:14px; }
+.filters h2 { margin:2px 0; font-size:19px; }
+.note, .fineprint { font-size:11px; color:#a4a9b2; }
+.filters input:not([type=checkbox]),.filters select { width:100%; margin:5px 0; padding:7px; border:1px solid #d1d3d8; color:#6b7280; }
+.two { display:flex; gap:4px; }
+.two input { min-width:0; }
+.check { display:flex; gap:2px; font-size:11px; align-items:center; }
+button, .cta { cursor:pointer; border:0; text-decoration:none; }
+.search { background:#9ecacf; color:#c9e4e4; font-size:12px; padding:8px 12px; margin-top:10px; }
+.result-header { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.result-header h2 { margin:6px 0 14px; color:#444d5c; }
+.result-header span { font-size:11px; color:#989ba5; }
+.cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.card { border:1px solid #ddd; background:white; min-width:0; }
+.photo { height:116px; display:flex; justify-content:flex-end; padding:7px; font-size:10px; letter-spacing:1px; color:white; }
+.photo1 { background:linear-gradient(140deg,#80bbc3,#3f8b95); }
+.photo2 { background:linear-gradient(140deg,#c8b88b,#807d51); }
+.photo3 { background:linear-gradient(140deg,#c6adce,#7a729c); }
+.card-inner { padding:9px; }
+.card h3 { font-size:16px; margin:2px 0 10px; }
+.card p { font-size:11px; line-height:1.25; }
+.card .price { font-size:19px; color:#4b617a; }
+.cta { display:inline-block; background:#d6d8df; color:#a9adb6; font-size:11px; padding:6px; }
+.offer { background:#e6ecf4; padding:14px; margin-top:18px; }
+.offer h2 { font-size:17px; }
+.other-button { font-size:11px; color:#d8d9e0; background:#b9becb; padding:7px 11px; }
+.contact { max-width:1200px; margin:10px auto 25px; background:white; padding:20px; }
+.contact form { display:flex; gap:7px; }
+.contact input,.contact textarea { padding:6px; border:1px solid #c8cad0; width:100%; min-width:0; }
+.contact button { padding:8px 10px; background:#b4cbd8; color:#e2eef2; }
+footer { background:#254a6e; color:#cad8e5; text-align:center; padding:18px; font-size:11px; }
+footer a { color:#c9d5dd; }
+/* Für schmale Viewports fehlen bewusst Anpassungen der Karten und Formularstruktur. */
+@media (max-width:650px) {
+  .layout { grid-template-columns:1fr; }
+  nav { flex-wrap:wrap; }
+  .hero h1 { font-size:34px; }
+}

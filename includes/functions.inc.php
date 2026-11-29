@@ -82,7 +82,60 @@ function getCourseFiles(string $courseName, ?string $extension = null): array|fa
     return $fileArray[$currentPath] !== [] ? $fileArray : false;
 }
 
-function loadSnippetsFile($file)
+/**
+ * Liest die Beispiel-Unterordner eines Kurses ein.
+ *
+ * Nur Unterordner mit einer index.html werden aufgenommen.
+ * Der Seitenname stammt aus deren title-Element, ersatzweise aus dem Ordnernamen.
+ * Leere oder fehlende Kursverzeichnisse liefern false.
+ *
+ * @param string $courseName Kurzbezeichnung des Kurses, z. B. "html".
+ * @return array<string, list<array{folder:string,name:string,link:string}>>|false
+ */
+function getExercizeFiles(string $courseName): array|false
+{
+    $currentPath = "example-sites/$courseName";
+    // Dateisystempfad unabhaengig vom aktuellen Arbeitsverzeichnis aufloesen.
+    $directoryPath = dirname(__DIR__) . '/' . $currentPath;
+
+    if (!is_dir($directoryPath)) {
+        return false;
+    }
+
+    $folders = scandir($directoryPath);
+    if ($folders === false) {
+        return false;
+    }
+
+    $fileArray = [$currentPath => []];
+    foreach ($folders as $folder) {
+        $fullPath = "$directoryPath/$folder";
+
+        if ($folder === '.' || $folder === '..' || !is_dir($fullPath) || !is_file("$fullPath/index.html")) {
+            continue;
+        }
+
+        $name = $folder;
+        $indexPath = "$fullPath/index.html";
+        $html = is_readable($indexPath) ? file_get_contents($indexPath) : false;
+        if ($html !== false && preg_match('/<title\b[^>]*>(.*?)<\/title\s*>/is', $html, $matches)) {
+            $title = trim(html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($title !== '') {
+                $name = $title;
+            }
+        }
+
+        $fileArray[$currentPath][] = [
+            'folder' => $folder,
+            'name' => $name,
+            'link' => 'example-sites/' . rawurlencode($courseName) . '/' . rawurlencode($folder) . '/index.html'
+        ];
+    }
+
+    return $fileArray[$currentPath] !== [] ? $fileArray : false;
+}
+
+function loadSnippetsFile(string $file)
 {
     if (file_exists($file)) {
         $fileContent = file_get_contents($file);
@@ -101,7 +154,7 @@ function loadSnippetsFile($file)
     return str_replace($search, $replace, $fileContent);
 }
 
-function printCopyToClipboardButton($code, $idLang, $codeLang)
+function printCopyToClipboardButton(string $code, string $idLang, string $codeLang)
 {
     ob_start();
 ?>

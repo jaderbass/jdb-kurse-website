@@ -51,6 +51,7 @@ $snippets = array(
   'HTML / CSS' => 'jdb-html.code-snippets'
 );
 // Medien-ZIP-Dateien im Kursverzeichnis automatisch auflisten.
+$exercizeFiles = getExercizeFiles($filePrefix);
 $mediaFiles = getCourseFiles($filePrefix, 'zip');
 $courseFiles = '<p>Das Kursmaterial bitte von GitHub herunterladen (grüner Button <kbd class="text-bg-success">&lt;&gt; Code</kbd> <code>&minus;&gt; Download ZIP</code>)!</p>
   <ol class="mb-5">

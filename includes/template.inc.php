@@ -83,6 +83,22 @@ $webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver 
               <?php endforeach; ?>
             </ul>
           <?php endif; ?>
+
+          <?php if (!empty($exercizeFiles) && is_array($exercizeFiles)): ?>
+            <h3>Beispiel- und Übungs-Sites</h3>
+            <p>Diese Links bitte nach Aufforderung öffnen. Sie werden im Fach <strong>UX- und Usability Basics</strong> benötigt</p>
+            <ul>
+            <?php foreach ($exercizeFiles as $exercizeInfos) : ?>
+              <?php foreach ($exercizeInfos as $exercizeInfo) : ?>
+                <li>
+                  <a href="<?= htmlspecialchars($exercizeInfo['link'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank">
+                    <?= htmlspecialchars($exercizeInfo['name'], ENT_QUOTES, 'UTF-8'); ?>
+                  </a>
+                </li>
+              <?php endforeach; ?>
+            <?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
         <?php else : ?>
           <p>Für diesen Kurs werden momentan keine zusätzlichen Kursdateien benötigt.</p>
         <?php endif; ?>

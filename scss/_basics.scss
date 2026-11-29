@@ -110,7 +110,8 @@ h3>img {
 }
 
 #pageMain {
-  a[href^="https://"] {
+  a[href^="https://"],
+  a[target="_blank"] {
     &:not([download]) {
       &::after {
         font-family: 'simple-line-icons';
