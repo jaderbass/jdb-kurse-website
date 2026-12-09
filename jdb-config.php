@@ -25,7 +25,7 @@ define('MAINTENANCE_MODE', false);
  * Zeigt Fehlermeldungen und Warnungen an
  * 
  */
-define('DEBUG_MODE', true);
+define('DEBUG_MODE', false);
 
 /* Root-Verzeichnis */
 define('CURRENTDIR', dirname(__FILE__));
