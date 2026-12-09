@@ -210,14 +210,25 @@ h3>img {
   }
 }
 
-@include media-breakpoint-up(lg) {
-  #jdbStandard {
+#jdbStandard {
+  @include media-breakpoint-up(lg) {
     max-width: 25%;
+  }
+  
+  @include media-breakpoint-up(xl) {
+    max-width: 100%;
   }
 }
 
-@include media-breakpoint-up(xl) {
-  #jdbStandard {
-    max-width: 100%;
+#jdbCourseMaterial .flex-content {
+  display: flex;
+  list-style-type: decimal;
+
+  span {
+    flex: 1;
+  }
+
+  a {
+    flex: 6;
   }
 }

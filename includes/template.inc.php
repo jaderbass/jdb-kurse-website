@@ -65,11 +65,11 @@ $webserverText = '<p>Bisher habe ich, um lokal wie mit einem "echten" Webserver 
             <p>Bei Nutzung der <strong>PHPMailer</strong> Erweiterung die Anweisungen unter <a href="https://github.com/PHPMailer/PHPMailer" target="_blank">https://github.com/PHPMailer/PHPMailer</a> lesen (runterscrollen zur README)!</p>
           <?php endif; ?>
         <?php elseif (isset($courseFiles) && is_string($courseFiles)): ?>
-          <div><?= $courseFiles ?></div>
+          <div id="jdbCourseMaterial"><?= $courseFiles ?></div>
 
           <?php if (!empty($mediaFiles) && is_array($mediaFiles)): ?>
             <h3>Zusätzliche Mediendateien</h3>
-            <p>Die Mediendateien werden separat bereitgestellt und sind nicht in den GitHub-Repositories enthalten.</p>
+            <p>Die Mediendateien werden separat bereitgestellt und sind nicht in den GitHub-Repositories enthalten.<br>Bitte nach Aufforderung herunterladen.</p>
             <ul>
               <?php foreach ($mediaFiles as $coursePath => $materialInfos): ?>
                 <?php foreach ($materialInfos as $materialInfo): ?>

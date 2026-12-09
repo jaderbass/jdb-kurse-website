@@ -219,6 +219,18 @@ h3 > img {
     max-width: 100%;
   }
 }
+
+#jdbCourseMaterial .flex-content {
+  display: flex;
+  list-style-type: decimal;
+}
+#jdbCourseMaterial .flex-content span {
+  flex: 1;
+}
+#jdbCourseMaterial .flex-content a {
+  flex: 6;
+}
+
 .extension-card {
   transition: border-color 0.2s ease;
 }
