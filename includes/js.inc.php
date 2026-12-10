@@ -2,7 +2,7 @@
 $filePrefix = substr(basename(__FILE__), 0, -8);
 $pageTitle = 'JavaScript';
 $pageSlogan = 'Der Modulator';
-$pageLogo = 'images/js-logo.png';
+$pageLogo = 'images/js-logo.svg';
 $extensionImage = 'images/html-erweiterungen.webp';
 $extensions = array(
   'HTML' => array(
@@ -51,6 +51,7 @@ $snippets = array(
   'HTML / CSS' => 'jdb-html.code-snippets',
   'JavaScript' => 'jdb-js.code-snippets'
 );
-$courseFiles = getCourseFiles($filePrefix);
+// $courseFiles = getCourseFiles($filePrefix);
+$courseFiles = '<p>Das Kursmaterial bitte von GitHub klonen (URL: <a href="https://github.com/jaderbass/JavaScript-start.git" target="_blank">https://github.com/jaderbass/JavaScript-start.git</a>). Die benötigten Git-Befehle und eine ausführliche Anleitung werden im Unterricht besprochen.';
 
 include_once 'template.inc.php';
